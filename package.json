@@ -1,0 +1,42 @@
+{
+  "name": "ai-knowledge-decision-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-tenant AI Knowledge & Decision Assistant — LLM for language, System 1 models for decisions.",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "db:reset": "tsx scripts/reset-db.ts",
+    "seed:pdfs": "tsx scripts/generate-sample-pdfs.ts",
+    "seed": "tsx scripts/seed.ts",
+    "setup": "npm run seed:pdfs && npm run seed",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval": "tsx scripts/run-test-questions.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.68.0",
+    "better-sqlite3": "11.10.0",
+    "next": "^16.5.1",
+    "pdfjs-dist": "4.10.38",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "22.18.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "10.4.21",
+    "pdf-lib": "1.17.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "3.4.17",
+    "tsx": "4.20.3",
+    "typescript": "5.9.2",
+    "vitest": "^5.1.2"
+  }
+}

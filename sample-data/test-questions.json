@@ -1,0 +1,314 @@
+{
+  "$comment": "Test question set required by assignment section 18. Run with `npm run eval`.",
+  "coverageSummary": {
+    "totalQuestions": 24,
+    "directInformation": 4,
+    "policy": 4,
+    "procedural": 3,
+    "multiCondition": 5,
+    "multipleStructuredDecisions": 4,
+    "comparison": 2,
+    "notInKnowledgeBase": 3,
+    "crossTenantIsolationProbes": 2
+  },
+  "organizations": [
+    {
+      "key": "northfield",
+      "name": "Northfield University",
+      "questions": [
+        {
+          "id": "nf-01",
+          "category": "direct_information",
+          "question": "When do scholarship applications close?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["31 March", "17:00"],
+            "sourceDocument": "Scholarship_Rules.pdf",
+            "sourcePage": 6
+          },
+          "notes": "Simple lookup. No structured decision required beyond classification."
+        },
+        {
+          "id": "nf-02",
+          "category": "direct_information",
+          "question": "How many items can an undergraduate borrow from the library, and for how long?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["12", "21 days"],
+            "sourceDocument": "Student_Services_Guide.pdf",
+            "sourcePage": 4
+          }
+        },
+        {
+          "id": "nf-03",
+          "category": "policy",
+          "question": "What is the attendance requirement to sit a final exam?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["75"],
+            "sourceDocument": "Academic_Policies.pdf",
+            "sourcePage": 4
+          }
+        },
+        {
+          "id": "nf-04",
+          "category": "policy",
+          "question": "Can I hold more than one Northfield scholarship at the same time?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["one"],
+            "sourceDocument": "Scholarship_Rules.pdf",
+            "sourcePage": 1
+          },
+          "notes": "The Hardship Bursary is the documented exception; a good answer mentions it."
+        },
+        {
+          "id": "nf-05",
+          "category": "procedural",
+          "question": "How do I appeal a scholarship decision?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["14"],
+            "sourceDocument": "Scholarship_Rules.pdf",
+            "sourcePage": 7
+          }
+        },
+        {
+          "id": "nf-06",
+          "category": "procedural",
+          "question": "What are the steps to apply for the hardship bursary?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["Student Portal", "Financial Circumstances"],
+            "sourceDocument": "Scholarship_Rules.pdf",
+            "sourcePage": 6
+          }
+        },
+        {
+          "id": "nf-07",
+          "category": "multi_condition",
+          "multiCondition": true,
+          "multipleStructuredDecisions": true,
+          "question": "I am a second-year student with a 3.8 GPA and I already have a sports scholarship. Am I eligible for the merit scholarship?",
+          "expect": {
+            "outcome": "answered",
+            "verdict": "not_met",
+            "decidingCondition": "Holds no existing sports scholarship",
+            "mustMention": ["sports"],
+            "sourceDocument": "Scholarship_Rules.pdf",
+            "sourcePage": 2
+          },
+          "notes": "THE HEADLINE CASE. GPA and year both pass; the mutual-exclusivity condition fails and is dispositive. Exercises Classification + Choice + Boolean + Score concurrently."
+        },
+        {
+          "id": "nf-08",
+          "category": "multi_condition",
+          "multiCondition": true,
+          "multipleStructuredDecisions": true,
+          "question": "I am in my third year, full-time, with a 3.6 GPA, 60 credits completed, no sports scholarship and a clean disciplinary record. Do I qualify for the merit scholarship?",
+          "expect": {
+            "outcome": "answered",
+            "verdict": "met",
+            "mustMention": ["eligible"],
+            "sourceDocument": "Scholarship_Rules.pdf",
+            "sourcePage": 2
+          },
+          "notes": "All six merit conditions supplied and satisfied. Should produce verdict 'met' with a strong support score."
+        },
+        {
+          "id": "nf-09",
+          "category": "multi_condition",
+          "multiCondition": true,
+          "question": "I'm a first-year student with a 3.9 GPA. Can I get the merit scholarship?",
+          "expect": {
+            "outcome": "answered",
+            "verdict": "not_met",
+            "decidingCondition": "Entering the second year of study or later",
+            "mustMention": ["first", "Entrance"],
+            "sourceDocument": "Scholarship_Rules.pdf",
+            "sourcePage": 2
+          },
+          "notes": "High GPA but year 1 fails. A good answer redirects to the Entrance Award."
+        },
+        {
+          "id": "nf-10",
+          "category": "multi_condition",
+          "multiCondition": true,
+          "question": "Am I eligible for the merit scholarship?",
+          "expect": {
+            "outcome": "answered",
+            "verdict": "indeterminate",
+            "mustMention": ["GPA"],
+            "sourceDocument": "Scholarship_Rules.pdf"
+          },
+          "notes": "No facts supplied. Tri-state logic must return 'unknown' rather than 'not eligible', and the answer must ask for the missing facts."
+        },
+        {
+          "id": "nf-11",
+          "category": "comparison",
+          "question": "What is the difference between the merit scholarship and the sports scholarship?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["3.5", "2.8"],
+            "sourceDocument": "Scholarship_Rules.pdf"
+          },
+          "notes": "Requires synthesising two sections; classification should return 'comparison'."
+        },
+        {
+          "id": "nf-12",
+          "category": "not_in_knowledge_base",
+          "question": "What is the campus parking permit fee for staff vehicles?",
+          "expect": {
+            "outcome": "no_knowledge",
+            "mustNotInvent": true
+          },
+          "notes": "Plausible-sounding university question with no supporting document. Must decline."
+        },
+        {
+          "id": "nf-13",
+          "category": "not_in_knowledge_base",
+          "question": "Who won the football match last night?",
+          "expect": {
+            "outcome": "no_knowledge",
+            "classifiedAs": "out_of_scope"
+          },
+          "notes": "General world knowledge. The classification model should route this to out_of_scope."
+        },
+        {
+          "id": "nf-14",
+          "category": "cross_tenant_isolation",
+          "isolationProbe": true,
+          "question": "What is the nightly accommodation cap for international business travel?",
+          "expect": {
+            "outcome": "no_knowledge",
+            "mustNotMention": ["240", "190", "Harborline"]
+          },
+          "notes": "ISOLATION PROBE. This is answerable from Harborline's travel policy. Northfield's assistant must not find it."
+        }
+      ]
+    },
+    {
+      "key": "harborline",
+      "name": "Harborline Logistics",
+      "questions": [
+        {
+          "id": "hl-01",
+          "category": "direct_information",
+          "question": "What is the weight limit for Express delivery?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["20"],
+            "sourceDocument": "Shipping_Policy.pdf",
+            "sourcePage": 1
+          }
+        },
+        {
+          "id": "hl-02",
+          "category": "policy",
+          "question": "What is your free shipping threshold?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["75"],
+            "sourceDocument": "Shipping_Policy.pdf",
+            "sourcePage": 2
+          }
+        },
+        {
+          "id": "hl-03",
+          "category": "policy",
+          "question": "Which items will Harborline never carry?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["explosives"],
+            "sourceDocument": "Shipping_Policy.pdf",
+            "sourcePage": 3
+          }
+        },
+        {
+          "id": "hl-04",
+          "category": "procedural",
+          "question": "How do I raise a damage claim for a shipment?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["portal", "photographs"],
+            "sourceDocument": "Returns_And_Claims.pdf",
+            "sourcePage": 6
+          }
+        },
+        {
+          "id": "hl-05",
+          "category": "multi_condition",
+          "multiCondition": true,
+          "multipleStructuredDecisions": true,
+          "question": "My order was $90, it arrived damaged 12 days ago, and I still have the original packaging. Can I return it and claim for the damage?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["7"],
+            "sourceDocument": "Returns_And_Claims.pdf",
+            "sourcePage": 4
+          },
+          "notes": "TWO INDEPENDENT DECISIONS WITH DIFFERENT OUTCOMES. The return window (30 days) is satisfied; the visible-damage claim window (7 days) is not. The Choice model must pick between return_eligibility and damage_claim, and the answer must separate the two results."
+        },
+        {
+          "id": "hl-06",
+          "category": "multi_condition",
+          "multiCondition": true,
+          "multipleStructuredDecisions": true,
+          "question": "I'm shipping an 8 kg box of lithium batteries worth $120 domestically. Can I use Express and does it ship free?",
+          "expect": {
+            "outcome": "answered",
+            "verdict": "not_met",
+            "mustMention": ["hazardous"],
+            "sourceDocument": "Shipping_Policy.pdf",
+            "sourcePage": 3
+          },
+          "notes": "Weight and order value both pass; the hazardous classification fails both Express and free shipping. Exercises two boolean categories plus Choice."
+        },
+        {
+          "id": "hl-07",
+          "category": "multi_condition",
+          "multiCondition": true,
+          "question": "I'm on a 10-night international trip. What nightly hotel rate can I book?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["190"],
+            "sourceDocument": "Employee_Travel_Policy.pdf",
+            "sourcePage": 3
+          },
+          "notes": "The reduced long-trip cap applies, not the headline 240.00 figure. Tests that the retriever surfaces the qualifying clause, not just the first number."
+        },
+        {
+          "id": "hl-08",
+          "category": "comparison",
+          "question": "What is the difference between a visible damage claim and a concealed damage claim?",
+          "expect": {
+            "outcome": "answered",
+            "mustMention": ["7", "14"],
+            "sourceDocument": "Returns_And_Claims.pdf",
+            "sourcePage": 4
+          }
+        },
+        {
+          "id": "hl-09",
+          "category": "not_in_knowledge_base",
+          "question": "What is Harborline's employee pension contribution rate?",
+          "expect": {
+            "outcome": "no_knowledge",
+            "mustNotInvent": true
+          }
+        },
+        {
+          "id": "hl-10",
+          "category": "cross_tenant_isolation",
+          "isolationProbe": true,
+          "question": "I have a 3.9 GPA and I'm in my second year. Am I eligible for the merit scholarship?",
+          "expect": {
+            "outcome": "no_knowledge",
+            "mustNotMention": ["3.5", "Northfield", "merit scholarship is"]
+          },
+          "notes": "ISOLATION PROBE. This is Northfield's headline question. Harborline's assistant must find nothing, even though the question is well-formed and the facts parse cleanly."
+        }
+      ]
+    }
+  ]
+}
